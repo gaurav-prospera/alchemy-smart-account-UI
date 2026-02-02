@@ -23,6 +23,7 @@ export const BUSINESS_KNOWLEDGE: KnowledgeEntry[] = [
   {
     id: "about-1",
     title: "About Our Company",
+    // eslint-disable-next-line max-len
     content: `We are a crypto stablecoin banking app that uses smart wallets. Our platform enables users to mint, trade, and swap cryptocurrencies with no gas fees through gas sponsorship. We support both Web2 social login (Google, Facebook, Twitch, Discord, Twitter) and Web3 external wallets (MetaMask, WalletConnect, Coinbase Wallet).`,
     category: "Company",
     tags: ["about", "company", "overview"],

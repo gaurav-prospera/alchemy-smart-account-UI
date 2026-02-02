@@ -80,7 +80,11 @@ export default function Chatbot() {
       let errorMessage = "Sorry, I'm having trouble responding right now. Please try again later or contact support.";
       
       if (error.message === "QUOTA_EXCEEDED") {
-        errorMessage = "⚠️ OpenAI API quota exceeded. To continue using the chatbot:\n\n1. Visit https://platform.openai.com/account/billing\n2. Add a payment method to your OpenAI account\n3. Free credits may have been used up - check your usage dashboard\n\nFor more info: https://platform.openai.com/docs/guides/error-codes/api-errors";
+        errorMessage = "⚠️ OpenAI API quota exceeded. To continue using the chatbot:\n\n" +
+          "1. Visit https://platform.openai.com/account/billing\n" +
+          "2. Add a payment method to your OpenAI account\n" +
+          "3. Free credits may have been used up - check your usage dashboard\n\n" +
+          "For more info: https://platform.openai.com/docs/guides/error-codes/api-errors";
       } else if (error.message === "INVALID_API_KEY") {
         errorMessage = "⚠️ OpenAI API key is invalid or missing. Please check your environment variables.";
       } else if (error.message) {
@@ -118,7 +122,7 @@ export default function Chatbot() {
             setIsOpen(true);
           }}
           className={cn(
-            "fixed bottom-6 right-6 z-40 h-14 w-14 rounded-full shadow-lg",
+            "fixed bottom-6 left-6 z-40 h-14 w-14 rounded-full shadow-lg",
             "bg-primary hover:bg-primary/90",
             "transition-all duration-300",
             "cursor-pointer"
@@ -134,7 +138,7 @@ export default function Chatbot() {
       {isOpen && (
         <div
           className={cn(
-            "fixed bottom-6 right-6 z-40 flex flex-col",
+            "fixed bottom-6 left-6 z-40 flex flex-col",
             "w-[400px] h-[600px] max-h-[calc(100vh-3rem)]",
             "bg-white dark:bg-gray-900 rounded-lg shadow-2xl",
             "border border-gray-200 dark:border-gray-800",

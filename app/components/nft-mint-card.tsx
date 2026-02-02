@@ -23,7 +23,8 @@ import { useMint } from "@/app/hooks/useMintNFT";
 import { useSmartAccountClient } from "@account-kit/react";
 import { useNftContractAddress } from "@/app/hooks/useNftContractAddress";
 
-const FALLBACK_IMAGE_URL = "https://images.unsplash.com/photo-1644143379190-08a5f055de1d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDF8fHxlbnwwfHx8fHw%3D";
+const FALLBACK_IMAGE_URL =
+  "https://images.unsplash.com/photo-1644143379190-08a5f055de1d?w=900&auto=format&fit=crop&q=60";
 
 export default function NftMintCard() {
   const [isImageLoading, setIsImageLoading] = useState(true);
