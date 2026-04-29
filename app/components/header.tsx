@@ -1,17 +1,29 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { LogOut, MessageCircle, FileText } from "lucide-react";
-import { useLogout, useSignerStatus, useSmartAccountClient } from "@account-kit/react";
+import { LogOut, MessageCircle, FileText, CreditCard } from "lucide-react";
+import { useLogout, useSignerStatus } from "@account-kit/react";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Header() {
-  const { logout } = useLogout();
-  const { isConnected: isSignerConnected } = useSignerStatus();
-  const { address } = useSmartAccountClient({});
-  
-  // Check if connected via signer status OR if address exists (for external wallets)
-  // For external wallets, client is undefined but address is set
-  const isConnected = isSignerConnected || !!address;
+  const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+  const { logout, isLoggingOut } = useLogout({
+    onSuccess: () => router.refresh(),
+  });
+  const { isConnected: signerConnected } = useSignerStatus();
+  const isConnected = signerConnected;
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const handleLogout = () => {
+    logout();
+  };
 
   return (
     <header className="border-b">
@@ -30,24 +42,34 @@ export default function Header() {
             <Button variant="ghost" size="sm" asChild>
               <Link href="/zendesk-widget" className="gap-2">
                 <MessageCircle className="h-4 w-4" />
-                <span className="hidden sm:inline">Widget</span>
+                <span>Widget</span>
               </Link>
             </Button>
             <Button variant="ghost" size="sm" asChild>
               <Link href="/zendesk-form" className="gap-2">
                 <FileText className="h-4 w-4" />
-                <span className="hidden sm:inline">Support Form</span>
+                <span>Support Form</span>
+              </Link>
+            </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/bcb" className="gap-2">
+                <CreditCard className="h-4 w-4" />
+                <span>BCB Dashboard</span>
               </Link>
             </Button>
           </nav>
         </div>
 
-        {isConnected && (
+        {/* Render logout only after mount so server and client initial HTML match (avoids hydration error) */}
+        {mounted && isConnected && (
           <Button
+            type="button"
             variant="ghost"
             size="sm"
             className="gap-2"
-            onClick={() => logout()}
+            onClick={handleLogout}
+            disabled={isLoggingOut}
+            aria-label="Log out"
           >
             <LogOut className="h-4 w-4" />
             <span>Logout</span>

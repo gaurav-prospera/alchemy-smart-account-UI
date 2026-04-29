@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,6 +15,18 @@ import { useAuthModal } from "@account-kit/react";
 export default function LoginPage() {
   const { openAuthModal } = useAuthModal();
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const handleLogin = useCallback(() => {
+    if (isLoggingIn) return;
+    setIsLoggingIn(true);
+    try {
+      if (typeof openAuthModal === "function") {
+        openAuthModal();
+      }
+    } finally {
+      // Keep UI responsive; modal state is managed by Account Kit.
+      setIsLoggingIn(false);
+    }
+  }, [isLoggingIn, openAuthModal]);
 
   return (
     <Card
@@ -44,20 +56,7 @@ export default function LoginPage() {
       <CardContent className={cn("space-y-6 pb-8")}>
         <Button
           size="lg"
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            console.log("Login button clicked", { openAuthModal, isLoggingIn });
-            try {
-              if (!isLoggingIn && openAuthModal) {
-                openAuthModal();
-              } else {
-                console.error("openAuthModal is not available or isLoggingIn is true", { openAuthModal, isLoggingIn });
-              }
-            } catch (error) {
-              console.error("Error opening auth modal:", error);
-            }
-          }}
+          onClick={handleLogin}
           disabled={isLoggingIn}
           type="button"
           className={cn(

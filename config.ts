@@ -19,7 +19,7 @@ if (!SPONSORSHIP_POLICY_ID) {
 
 const WALLETCONNECT_PROJECT_ID = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || "30e7ffaff99063e68cc9870c105d905b";
 
-const CHAIN_ID = parseInt(process.env.NEXT_PUBLIC_CHAIN_ID ?? '') || 421614;
+const CHAIN_ID = parseInt(process.env.NEXT_PUBLIC_CHAIN_ID || "");
 const chain = chainNFTMintContractData[CHAIN_ID]?.chain;
 if (!chain) {
     throw new Error("Invalid chain ID")
@@ -31,7 +31,7 @@ const uiConfig: AlchemyAccountsUIConfig = {
     sections: [
       [{ type: "email" }],
       [
-        // { type: "passkey" },
+        { type: "passkey" }, // Passkey as login option (backup if social lost)
         { type: "social", authProviderId: "google", mode: "popup" },
         // { type: "social", authProviderId: "facebook", mode: "popup" },
         // { type: "social", authProviderId: "twitch", mode: "popup" },
@@ -69,7 +69,7 @@ const uiConfig: AlchemyAccountsUIConfig = {
         }
       ],
     ],
-    addPasskeyOnSignup: false,
+    addPasskeyOnSignup: true, // Prompt users to add passkey during signup for recovery
   },
 };
 

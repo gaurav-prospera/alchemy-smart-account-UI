@@ -23,10 +23,24 @@ export default function UserInfo() {
   const user = useUser();
   const userEmail = user?.email ?? "anon";
   const { client, address } = useSmartAccountClient({});
-  
+
   // For external wallets, client is undefined but address is set
   // For embedded wallets, use client?.account?.address
   const walletAddress = address || client?.account?.address;
+
+  // Must match server-side logic in lib/bcb-store.ts:getOrCreateClientReferenceForWallet
+  const clientReferenceId =
+    walletAddress && typeof walletAddress === "string"
+      ? (() => {
+          const key = walletAddress.trim().toLowerCase();
+          if (!key) return "";
+          const base = key.replace(/^0x/, "");
+          const prefix = base.slice(0, 8);
+          const suffix = base.slice(-8);
+          const candidate = `${prefix}-${suffix || prefix}`;
+          return candidate.slice(0, 32);
+        })()
+      : "";
 
   const handleCopy = () => {
     navigator.clipboard.writeText(walletAddress ?? "");
@@ -93,6 +107,14 @@ export default function UserInfo() {
             </Button>
           </div>
         </div>
+        {clientReferenceId && (
+          <div>
+            <p className="text-sm font-medium text-muted-foreground mb-1">
+              BCB client reference ID
+            </p>
+            <p className="font-mono text-xs break-all">{clientReferenceId}</p>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

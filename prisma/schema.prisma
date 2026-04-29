@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model UserWallet {
+  id              Int       @id @default(autoincrement())
+  walletAddress   String    @unique
+  clientReference String    @unique
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  virtualAccounts VirtualAccountLink[]
+}
+
+model VirtualAccountLink {
+  id                   Int        @id @default(autoincrement())
+  walletId             Int
+  wallet               UserWallet @relation(fields: [walletId], references: [id])
+  virtualAccountNumber String     @unique
+  currency             String
+  bicCode              String
+  createdAt            DateTime   @default(now())
+}

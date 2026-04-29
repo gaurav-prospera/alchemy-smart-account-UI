@@ -22,9 +22,8 @@
       }
     ],
     "paths": {
-      "@/*": [
-        "./*"
-      ]
+      "@/*": ["./*"],
+      "viem/chains-real": ["./node_modules/viem/_types/chains/index.d.ts"]
     },
     "target": "ES2017"
   },

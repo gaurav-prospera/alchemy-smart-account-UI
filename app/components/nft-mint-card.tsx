@@ -101,7 +101,7 @@ export default function NftMintCard() {
           )}
           <div className="aspect-[4/3] md:aspect-[16/9] w-full relative">
             <Image
-              src={imageError ? FALLBACK_IMAGE_URL : (uri ?? "")}
+              src={imageError || !uri ? FALLBACK_IMAGE_URL : uri}
               alt="NFT Image"
               fill
               className={cn(

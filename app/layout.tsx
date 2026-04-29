@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
+import "@account-kit/react/styles.css";
 import { Providers } from "./providers";
 import Chatbot from "./components/chatbot";
 
